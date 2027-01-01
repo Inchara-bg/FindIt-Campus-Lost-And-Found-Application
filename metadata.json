@@ -1,0 +1,6 @@
+{
+  "name": "Campus Lost & Found",
+  "description": "University lost and found portal for reporting belongings, verifying ownership claims, messaging reporters, and campus moderation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

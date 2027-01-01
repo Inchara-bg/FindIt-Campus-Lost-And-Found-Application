@@ -1,0 +1,12 @@
+{
+  "projectId": "findit-campus-lost-and-found",
+  "appId": "1:474746351377:web:d2763d867bfc84c49126b0",
+  "apiKey": "AIzaSyB5GdTPuxdXta6ROTcj3_V71SYCdTtg1qo",
+  "authDomain": "findit-campus-lost-and-found.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "findit-campus-lost-and-found.firebasestorage.app",
+  "messagingSenderId": "474746351377",
+  "measurementId": "G-GS7RTXRQ1S",
+  "oAuthClientId": "",
+  "recaptchaSiteKey": ""
+}

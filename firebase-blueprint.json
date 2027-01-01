@@ -1,0 +1,259 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Campus user account profile without sensitive PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "department": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "status", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII and campus contact preferences for a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "studentId": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "preferredContact": { "type": "string", "enum": ["in_app", "email"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "preferredContact", "updatedAt"]
+    },
+    "LostItem": {
+      "title": "LostItem",
+      "description": "A lost belonging reported by a verified student.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Electronics", "ID & Cards", "Keys", "Bags & Apparel", "Books & Notes", "Accessories", "Other"] },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "lostDate": { "type": "string", "minLength": 8, "maxLength": 32 },
+        "imageUrl": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "imagePath": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "isValuable": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["open", "matched", "found_by_owner", "closed"] },
+        "moderationStatus": { "type": "string", "enum": ["approved", "flagged", "removed"] },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "description", "location", "lostDate", "isValuable", "status", "moderationStatus", "reporterId", "reporterName", "createdAt", "updatedAt"]
+    },
+    "FoundItem": {
+      "title": "FoundItem",
+      "description": "A found belonging reported by a verified student or campus desk.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Electronics", "ID & Cards", "Keys", "Bags & Apparel", "Books & Notes", "Accessories", "Other"] },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "foundDate": { "type": "string", "minLength": 8, "maxLength": 32 },
+        "dropoffLocation": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "imageUrl": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "imagePath": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "isValuable": { "type": "boolean" },
+        "availabilityStatus": { "type": "string", "enum": ["available", "claim_pending", "returned"] },
+        "moderationStatus": { "type": "string", "enum": ["approved", "flagged", "removed"] },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "description", "location", "foundDate", "isValuable", "availabilityStatus", "moderationStatus", "reporterId", "reporterName", "createdAt", "updatedAt"]
+    },
+    "ItemVerificationSecret": {
+      "title": "ItemVerificationSecret",
+      "description": "Sensitive identifying details hidden from public view for valuable items.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sensitiveDetails": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "reporterId", "sensitiveDetails", "updatedAt"]
+    },
+    "Claim": {
+      "title": "Claim",
+      "description": "Ownership or return claim submitted on a lost or found item report.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemType": { "type": "string", "enum": ["found", "lost"] },
+        "itemTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ownerReporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "claimantId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "claimantName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "proofDescription": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "identifyingMarks": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "disputed", "resolved"] },
+        "resolutionNotes": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "itemType", "itemTitle", "ownerReporterId", "claimantId", "claimantName", "proofDescription", "status", "createdAt", "updatedAt"]
+    },
+    "InquiryThread": {
+      "title": "InquiryThread",
+      "description": "Item-scoped direct communication thread between an inquirer and item reporter.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemType": { "type": "string", "enum": ["found", "lost"] },
+        "itemTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "inquirerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "inquirerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "lastMessage": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "itemType", "itemTitle", "reporterId", "reporterName", "inquirerId", "inquirerName", "createdAt", "updatedAt"]
+    },
+    "InquiryMessage": {
+      "title": "InquiryMessage",
+      "description": "Individual message within an item inquiry thread.",
+      "type": "object",
+      "properties": {
+        "threadId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["threadId", "senderId", "senderName", "body", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification for new claims, messages, and status updates.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "type": { "type": "string", "enum": ["claim_submitted", "claim_approved", "claim_rejected", "claim_disputed", "new_message", "moderation_action"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "relatedItemId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "relatedItemType": { "type": "string", "enum": ["found", "lost", "claim", "system"] },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "senderId", "senderName", "type", "title", "message", "isRead", "createdAt"]
+    },
+    "AbuseReport": {
+      "title": "AbuseReport",
+      "description": "Flagged or fraudulent listing report submitted for admin review.",
+      "type": "object",
+      "properties": {
+        "targetItemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetItemType": { "type": "string", "enum": ["found", "lost"] },
+        "targetItemTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "reason": { "type": "string", "enum": ["spam", "fraudulent_claim", "inappropriate_content", "duplicate", "other"] },
+        "details": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "dismissed", "action_taken"] },
+        "adminNotes": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetItemId", "targetItemType", "targetItemTitle", "reporterId", "reporterName", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "ModerationLog": {
+      "title": "ModerationLog",
+      "description": "Immutable admin moderation and activity audit log entry.",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "action": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "targetType": { "type": "string", "enum": ["lostItem", "foundItem", "claim", "user", "report"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "summary": { "type": "string", "minLength": 3, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "adminName", "action", "targetType", "targetId", "summary", "createdAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted admin role assignment document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User account profiles with role and status."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated user PII (email, studentId, phone, contact preference)."
+    },
+    "/lostItems/{itemId}": {
+      "schema": { "$ref": "#/entities/LostItem" },
+      "description": "Publicly searchable lost item reports."
+    },
+    "/lostItems/{itemId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/ItemVerificationSecret" },
+      "description": "Hidden sensitive identifying details for valuable lost items."
+    },
+    "/foundItems/{itemId}": {
+      "schema": { "$ref": "#/entities/FoundItem" },
+      "description": "Publicly searchable found item reports."
+    },
+    "/foundItems/{itemId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/ItemVerificationSecret" },
+      "description": "Hidden sensitive identifying details for valuable found items."
+    },
+    "/claims/{claimId}": {
+      "schema": { "$ref": "#/entities/Claim" },
+      "description": "Ownership and match claims linking claimants and item reporters."
+    },
+    "/inquiries/{threadId}": {
+      "schema": { "$ref": "#/entities/InquiryThread" },
+      "description": "Item-specific communication threads between students and reporters."
+    },
+    "/inquiries/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/InquiryMessage" },
+      "description": "Messages inside a specific inquiry thread."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Notifications for new claims, messages, and status changes."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/AbuseReport" },
+      "description": "User-submitted reports of inappropriate or fraudulent listings."
+    },
+    "/moderationLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ModerationLog" },
+      "description": "Immutable moderation and activity audit logs."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Trusted admin role directory."
+    }
+  }
+}
